@@ -14,24 +14,26 @@
 ### Consulta 1: Selección ($\sigma$) y Proyección ($\pi$)
 * **Pregunta:** ¿Qué obras públicas se encuentran activas (`estado = true`) y en etapa avanzada (`etapa >= 4`), junto con sus fechas de inicio y término?
 * **Expresión en Álgebra Relacional:**
-  $$\pi_{\text{id\_obra, nombre\_obra, etapa, fecha\_inicio, fecha\_final}} \Big( \sigma_{\text{estado} = \text{true} \land \text{etapa} \ge 4}(\text{obra}) \Big)$$
+
+$$\pi_{\text{id\_obra, nombre\_obra, etapa, fecha\_inicio, fecha\_final}} \Big( \sigma_{\text{estado} = \text{true} \land \text{etapa} \ge 4}(\text{obra}) \Big)$$
+
 * **Árbol de operadores y operador principal:**
   * **Operador principal (raíz):** Proyección ($\pi_{\text{id\_obra, nombre\_obra, etapa, fecha\_inicio, fecha\_final}}$).
-  ```text
-  π (id_obra, nombre_obra, etapa, fecha_inicio, fecha_final)   <-- Operador principal (raíz)
-                       │
-          σ (estado = true ∧ etapa ≥ 4)                        <-- Selección de tuplas
-                       │
-                     obra                                      <-- Relación base
-  ```
+
+        π (id_obra, nombre_obra, etapa, fecha_inicio, fecha_final)   <-- Operador principal (raíz)
+                             │
+                σ (estado = true ∧ etapa ≥ 4)                        <-- Selección de tuplas
+                             │
+                           obra                                      <-- Relación base
+
 * **SQL equivalente:**
-  ```sql
-  SELECT id_obra, nombre_obra, etapa, fecha_inicio, fecha_final
-  FROM obra
-  WHERE estado = true AND etapa >= 4
-  ORDER BY id_obra
-  LIMIT 10;
-  ```
+
+        SELECT id_obra, nombre_obra, etapa, fecha_inicio, fecha_final
+        FROM obra
+        WHERE estado = true AND etapa >= 4
+        ORDER BY id_obra
+        LIMIT 10;
+
 * **Resultados obtenidos:**
 
 | id_obra | nombre_obra | etapa | fecha_inicio | fecha_final |
@@ -54,28 +56,30 @@
 ### Consulta 2: Reunión ($\bowtie$) y Proyección ($\pi$)
 * **Pregunta:** ¿Cuál es el código de expediente, nombre y presupuesto total asignado a cada obra registrada?
 * **Expresión en Álgebra Relacional:**
-  $$\pi_{\text{o.id\_obra, o.codigo\_expediente, o.nombre\_obra, p.presupuesto\_total}} \Big( \text{obra } o \bowtie_{o.\text{id\_obra} = p.\text{id\_obra}} \text{presupuesto\_obra } p \Big)$$
+
+$$\pi_{\text{o.id\_obra, o.codigo\_expediente, o.nombre\_obra, p.presupuesto\_total}} \Big( \text{obra } o \bowtie_{o.\text{id\_obra} = p.\text{id\_obra}} \text{presupuesto\_obra } p \Big)$$
+
 * **Árbol de operadores y operador principal:**
   * **Operador principal (raíz):** Proyección ($\pi_{\text{o.id\_obra, o.codigo\_expediente, o.nombre\_obra, p.presupuesto\_total}}$).
-  ```text
-  π (o.id_obra, o.codigo_expediente, o.nombre_obra, p.presupuesto_total)   <-- Operador principal (raíz)
-                                      │
-                      ⋈ (o.id_obra = p.id_obra)                            <-- Reunión interna
-                     ╱                         ╲
-                 obra (o)              presupuesto_obra (p)                <-- Relaciones base
-  ```
+
+        π (o.id_obra, o.codigo_expediente, o.nombre_obra, p.presupuesto_total)   <-- Operador principal (raíz)
+                                            │
+                            ⋈ (o.id_obra = p.id_obra)                            <-- Reunión interna
+                           ╱                         ╲
+                       obra (o)              presupuesto_obra (p)                <-- Relaciones base
+
 * **SQL equivalente:**
-  ```sql
-  SELECT o.id_obra,
-         o.codigo_expediente,
-         o.nombre_obra,
-         p.presupuesto_total
-  FROM obra o
-  INNER JOIN presupuesto_obra p
-          ON o.id_obra = p.id_obra
-  ORDER BY o.id_obra
-  LIMIT 10;
-  ```
+
+        SELECT o.id_obra,
+               o.codigo_expediente,
+               o.nombre_obra,
+               p.presupuesto_total
+        FROM obra o
+        INNER JOIN presupuesto_obra p
+                ON o.id_obra = p.id_obra
+        ORDER BY o.id_obra
+        LIMIT 10;
+
 * **Resultados obtenidos:**
 
 | id_obra | codigo_expediente | nombre_obra | presupuesto_total |
@@ -98,33 +102,35 @@
 ### Consulta 3: Selección ($\sigma$), Reunión ($\bowtie$) y Proyección ($\pi$)
 * **Pregunta:** ¿Qué obras presentan reportes mensuales donde el porcentaje de avance presupuestario supera al porcentaje de avance físico?
 * **Expresión en Álgebra Relacional:**
-  $$\pi_{\text{o.id\_obra, o.nombre\_obra, i.ano\_infor, i.mes, i.porcentaje\_avance\_fisico, i.porcentaje\_avance\_presupuestario}} \Big( \text{obra } o \bowtie_{o.\text{id\_obra} = i.\text{id\_obra}} \sigma_{\text{porcentaje\_avance\_presupuestario} > \text{porcentaje\_avance\_fisico}}(\text{informes } i) \Big)$$
+
+$$\pi_{\text{o.id\_obra, o.nombre\_obra, i.ano\_infor, i.mes, i.porcentaje\_avance\_fisico, i.porcentaje\_avance\_presupuestario}} \Big( \text{obra } o \bowtie_{o.\text{id\_obra} = i.\text{id\_obra}} \sigma_{\text{porcentaje\_avance\_presupuestario} > \text{porcentaje\_avance\_fisico}}(\text{informes } i) \Big)$$
+
 * **Árbol de operadores y operador principal:**
   * **Operador principal (raíz):** Proyección ($\pi_{\text{o.id\_obra, o.nombre\_obra, i.ano\_infor, i.mes, i.porcentaje\_avance\_fisico, i.porcentaje\_avance\_presupuestario}}$).
-  ```text
-  π (o.id_obra, o.nombre_obra, i.ano_infor, i.mes, i.porcentaje_avance_fisico, i.porcentaje_avance_presupuestario)  <-- Operador principal
-                                                        │
-                                        ⋈ (o.id_obra = i.id_obra)                                                     <-- Reunión
-                                       ╱                         ╲
-                                   obra (o)          σ (porcentaje_avance_presupuestario > porcentaje_avance_fisico)    <-- Selección anticipada
-                                                                  │
-                                                             informes (i)
-  ```
+
+        π (o.id_obra, o.nombre_obra, i.ano_infor, i.mes, i.porcentaje_avance_fisico, i.porcentaje_avance_presupuestario)  <-- Operador principal
+                                                              │
+                                              ⋈ (o.id_obra = i.id_obra)                                                     <-- Reunión
+                                             ╱                         ╲
+                                         obra (o)          σ (porcentaje_avance_presupuestario > porcentaje_avance_fisico)    <-- Selección anticipada
+                                                                        │
+                                                                   informes (i)
+
 * **SQL equivalente:**
-  ```sql
-  SELECT o.id_obra,
-         o.nombre_obra,
-         i.ano_infor,
-         i.mes,
-         i.porcentaje_avance_fisico,
-         i.porcentaje_avance_presupuestario
-  FROM obra o
-  INNER JOIN informes i
-          ON o.id_obra = i.id_obra
-  WHERE i.porcentaje_avance_presupuestario > i.porcentaje_avance_fisico
-  ORDER BY o.id_obra, i.id_informe
-  LIMIT 10;
-  ```
+
+        SELECT o.id_obra,
+               o.nombre_obra,
+               i.ano_infor,
+               i.mes,
+               i.porcentaje_avance_fisico,
+               i.porcentaje_avance_presupuestario
+        FROM obra o
+        INNER JOIN informes i
+                ON o.id_obra = i.id_obra
+        WHERE i.porcentaje_avance_presupuestario > i.porcentaje_avance_fisico
+        ORDER BY o.id_obra, i.id_informe
+        LIMIT 10;
+
 * **Resultados obtenidos:**
 
 | id_obra | nombre_obra | ano_infor | mes | porcentaje_avance_fisico | porcentaje_avance_presupuestario |
