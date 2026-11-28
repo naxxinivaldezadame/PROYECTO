@@ -1,0 +1,11 @@
+# Ejercicios de Álgebra Relacional (RelaX) y SQL
+
+## Consulta Representativa (Pacientes alérgicos a Penicilina)
+* **Álgebra Relacional:**
+  ```text
+  pi nombre_pila, ap_paterno, correo (
+    sigma alergia = 'Penicilina' (
+      (persona join persona.id_persona = paciente.id_persona paciente)
+      join paciente.id_persona = alergia_paciente.id_persona alergia_paciente
+    )
+  )

@@ -1,0 +1,27 @@
+# Proceso de Normalización (1FN a FNBC) — Farmacias VitalMed
+
+## 1. Primera Forma Normal (1FN)
+**Regla:** Todos los atributos deben ser atómicos y no deben existir grupos repetitivos.
+* **Decisión aplicada:** Un paciente puede tener múltiples alergias y un medicamento puede contener múltiples sustancias activas. En lugar de almacenar listas separadas por comas dentro de `PACIENTE` o `MEDICAMENTO`, se crearon las tablas independientes `ALERGIA_PACIENTE` (PK compuesta: `id_persona, alergia`) y `SUSTANCIA_ACTIVA` (PK compuesta: `id_medicamento, sustancia`).
+
+## 2. Segunda Forma Normal (2FN)
+**Regla:** Estar en 1FN y que todo atributo no primo tenga dependencia funcional completa respecto a la clave primaria (sin dependencias parciales).
+* **Decisión aplicada en `DETALLE_VENTA`:**
+  * **Clave candidata / primaria:** $K = \{id\_venta, no\_linea\}$
+  * **Dependencia funcional:** $\{id\_venta, no\_linea\} \rightarrow \{id\_medicamento, cantidad, precio\_unitario\}$
+  * Atributos propios del producto como `nombre` o `marca` dependen únicamente de `id_medicamento` (un subconjunto propio de la clave si estuviera aquí), por lo que residen exclusivamente en la tabla `MEDICAMENTO`.
+
+## 3. Tercera Forma Normal (3FN)
+**Regla:** Estar en 2FN y eliminar toda dependencia transitiva entre atributos no primos.
+* **Decisión aplicada en `EMPLEADO` y `SUCURSAL`:**
+  * **Clave primaria de `EMPLEADO`:** $\{id\_persona\}$
+  * Si los datos de ubicación de la sucursal (`nombre_sucursal`, `calle`, `colonia`) se guardaran en `EMPLEADO`, existiría la dependencia transitiva: $id\_persona \rightarrow id\_sucursal \rightarrow \{nombre, calle, colonia\}$.
+  * Al extraer la entidad `SUCURSAL` con clave primaria $\{id\_sucursal\}$, se eliminan todas las dependencias transitivas.
+
+## 4. Comprobación de Forma Normal de Boyce-Codd (FNBC)
+**Regla:** Para toda dependencia funcional no trivial $X \rightarrow Y$, $X$ debe ser una superclave.
+* **Comprobación:**
+  * En `PERSONA`: $id\_persona \rightarrow \{nombre\_pila, ap\_paterno, ap\_materno, telefono, correo, contrasena\}$ y $correo \rightarrow \{id\_persona, \dots\}$. Tanto `id_persona` (PK) como `correo` (`UNIQUE`) son superclaves.
+  * En `DOCTOR`: $id\_persona \rightarrow \{cedula\_prof, especialidad\}$ y $cedula\_prof \rightarrow \{id\_persona, especialidad\}$. Ambos determinantes son superclaves (`PK` y `UNIQUE`).
+  * En `ALMACENA`: $\{id\_sucursal, id\_medicamento\} \rightarrow \{cantidad, stock\_minimo\}$. El determinante es la clave primaria compuesta.
+* Por lo tanto, todas las relaciones del esquema satisfacen **FNBC**.
