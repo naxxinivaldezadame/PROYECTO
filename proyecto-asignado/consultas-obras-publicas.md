@@ -11,14 +11,14 @@
 
 ## 2. Consultas en Álgebra Relacional, Árboles de Operadores y SQL
 
-### Consulta 1: Selección ($\sigma$) y Proyección ($\pi$)
+### Consulta 1: Selección (σ) y Proyección (π)
 * **Pregunta:** ¿Qué obras públicas se encuentran activas (`estado = true`) y en etapa avanzada (`etapa >= 4`), junto con sus fechas de inicio y término?
 * **Expresión en Álgebra Relacional:**
 
-$$\pi_{\text{id\_obra, nombre\_obra, etapa, fecha\_inicio, fecha\_final}} \Big( \sigma_{\text{estado} = \text{true} \land \text{etapa} \ge 4}(\text{obra}) \Big)$$
+  > **π**<sub>id_obra, nombre_obra, etapa, fecha_inicio, fecha_final</sub> ( **σ**<sub>estado = true ∧ etapa ≥ 4</sub> (obra) )
 
 * **Árbol de operadores y operador principal:**
-  * **Operador principal (raíz):** Proyección ($\pi_{\text{id\_obra, nombre\_obra, etapa, fecha\_inicio, fecha\_final}}$).
+  * **Operador principal (raíz):** Proyección (**π**<sub>id_obra, nombre_obra, etapa, fecha_inicio, fecha_final</sub>).
 
         π (id_obra, nombre_obra, etapa, fecha_inicio, fecha_final)   <-- Operador principal (raíz)
                              │
@@ -49,18 +49,18 @@ $$\pi_{\text{id\_obra, nombre\_obra, etapa, fecha\_inicio, fecha\_final}} \Big( 
 | OBRA-0035 | Mejoramiento de vivienda #35 | 5 | 2025-01-20 | 2026-05-10 |
 | OBRA-0037 | Remodelación de parque #37 | 4 | 2024-01-24 | 2024-07-10 |
 
-* **Correspondencia:** El operador interno $\sigma$ filtra horizontalmente las tuplas que cumplen `estado = true AND etapa >= 4` (`WHERE`), mientras que el operador principal $\pi$ recorta verticalmente las 5 columnas solicitadas (`SELECT`).
+* **Correspondencia:** El operador interno **σ** filtra horizontalmente las tuplas que cumplen `estado = true AND etapa >= 4` (`WHERE`), mientras que el operador principal **π** recorta verticalmente las 5 columnas solicitadas (`SELECT`).
 
 ---
 
-### Consulta 2: Reunión ($\bowtie$) y Proyección ($\pi$)
+### Consulta 2: Reunión (⋈) y Proyección (π)
 * **Pregunta:** ¿Cuál es el código de expediente, nombre y presupuesto total asignado a cada obra registrada?
 * **Expresión en Álgebra Relacional:**
 
-$$\pi_{\text{o.id\_obra, o.codigo\_expediente, o.nombre\_obra, p.presupuesto\_total}} \Big( \text{obra } o \bowtie_{o.\text{id\_obra} = p.\text{id\_obra}} \text{presupuesto\_obra } p \Big)$$
+  > **π**<sub>o.id_obra, o.codigo_expediente, o.nombre_obra, p.presupuesto_total</sub> ( obra <i>o</i> **⋈**<sub>o.id_obra = p.id_obra</sub> presupuesto_obra <i>p</i> )
 
 * **Árbol de operadores y operador principal:**
-  * **Operador principal (raíz):** Proyección ($\pi_{\text{o.id\_obra, o.codigo\_expediente, o.nombre\_obra, p.presupuesto\_total}}$).
+  * **Operador principal (raíz):** Proyección (**π**<sub>o.id_obra, o.codigo_expediente, o.nombre_obra, p.presupuesto_total</sub>).
 
         π (o.id_obra, o.codigo_expediente, o.nombre_obra, p.presupuesto_total)   <-- Operador principal (raíz)
                                             │
@@ -95,18 +95,18 @@ $$\pi_{\text{o.id\_obra, o.codigo\_expediente, o.nombre\_obra, p.presupuesto\_to
 | OBRA-0009 | EXP-2024-0009 | Construcción de cancha deportiva #9 | 129310.51 |
 | OBRA-0010 | EXP-2024-0010 | Rehabilitación de camino rural #10 | 27810.23 |
 
-* **Correspondencia:** La reunión interna $\bowtie$ (`INNER JOIN`) vincula cada tupla de `obra` con su registro correspondiente en `presupuesto_obra` mediante `id_obra`, y la proyección $\pi$ (`SELECT`) conserva únicamente los atributos requeridos.
+* **Correspondencia:** La reunión interna **⋈** (`INNER JOIN`) vincula cada tupla de `obra` con su registro correspondiente en `presupuesto_obra` mediante `id_obra`, y la proyección **π** (`SELECT`) conserva únicamente los atributos requeridos.
 
 ---
 
-### Consulta 3: Selección ($\sigma$), Reunión ($\bowtie$) y Proyección ($\pi$)
+### Consulta 3: Selección (σ), Reunión (⋈) y Proyección (π)
 * **Pregunta:** ¿Qué obras presentan reportes mensuales donde el porcentaje de avance presupuestario supera al porcentaje de avance físico?
 * **Expresión en Álgebra Relacional:**
 
-$$\pi_{\text{o.id\_obra, o.nombre\_obra, i.ano\_infor, i.mes, i.porcentaje\_avance\_fisico, i.porcentaje\_avance\_presupuestario}} \Big( \text{obra } o \bowtie_{o.\text{id\_obra} = i.\text{id\_obra}} \sigma_{\text{porcentaje\_avance\_presupuestario} > \text{porcentaje\_avance\_fisico}}(\text{informes } i) \Big)$$
+  > **π**<sub>o.id_obra, o.nombre_obra, i.ano_infor, i.mes, i.porcentaje_avance_fisico, i.porcentaje_avance_presupuestario</sub> ( obra <i>o</i> **⋈**<sub>o.id_obra = i.id_obra</sub> **σ**<sub>porcentaje_avance_presupuestario > porcentaje_avance_fisico</sub> (informes <i>i</i>) )
 
 * **Árbol de operadores y operador principal:**
-  * **Operador principal (raíz):** Proyección ($\pi_{\text{o.id\_obra, o.nombre\_obra, i.ano\_infor, i.mes, i.porcentaje\_avance\_fisico, i.porcentaje\_avance\_presupuestario}}$).
+  * **Operador principal (raíz):** Proyección (**π**<sub>o.id_obra, o.nombre_obra, i.ano_infor, i.mes, i.porcentaje_avance_fisico, i.porcentaje_avance_presupuestario</sub>).
 
         π (o.id_obra, o.nombre_obra, i.ano_infor, i.mes, i.porcentaje_avance_fisico, i.porcentaje_avance_presupuestario)  <-- Operador principal
                                                               │
@@ -146,4 +146,4 @@ $$\pi_{\text{o.id\_obra, o.nombre\_obra, i.ano\_infor, i.mes, i.porcentaje\_avan
 | OBRA-0001 | Construcción de puente peatonal #1 | 2025 | Enero | 46 | 55 |
 | OBRA-0001 | Construcción de puente peatonal #1 | 2025 | Febrero | 52 | 59 |
 
-* **Correspondencia:** Aplicando empuje de selección, el operador $\sigma$ (`WHERE`) filtra sobre `informes` los reportes con mayor avance presupuestario que físico antes de ejecutar la reunión $\bowtie$ (`INNER JOIN`) con `obra`, y $\pi$ (`SELECT`) proyecta las columnas analíticas.
+* **Correspondencia:** Aplicando empuje de selección, el operador **σ** (`WHERE`) filtra sobre `informes` los reportes con mayor avance presupuestario que físico antes de ejecutar la reunión **⋈** (`INNER JOIN`) con `obra`, y **π** (`SELECT`) proyecta las columnas analíticas.
