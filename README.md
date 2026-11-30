@@ -34,7 +34,6 @@ Repositorio de integración para el Segundo Parcial de la unidad de aprendizaje 
 ## 3. Artículo y Exposición
 * **Referencia (APA 7.ª edición):**
   * Huerta, G., et al. (2026). *Public Municipal Works Data Warehouse and Lakehouse Architecture* (`Paper37_IJCOPI_v1_extendida.docx`) [Manuscrito extendido]. Repositorio GitHub `gabrielhuav/PublicMunicipalWorks_IJCOPI`. https://github.com/gabrielhuav/PublicMunicipalWorks_IJCOPI/blob/main/paper/ijcopi/Paper37_IJCOPI_v1_extendida.docx
-* **Propuestas de mejora y presentación:** *(Sección asignada a Alejandra Martínez — añadir aquí las dos propuestas de mejora y el enlace a las diapositivas).*
 
 ---
 
